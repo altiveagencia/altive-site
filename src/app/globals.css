@@ -1,0 +1,169 @@
+@import "tailwindcss";
+
+/* ===== Tokens ALTIVE — minimalismo branco/grafite ===== */
+:root {
+  --papel: #fafaf8;
+  --branco: #ffffff;
+  --nevoa: #f1f0ec;
+  --linha: #e4e2dd;
+  --pedra: #5f5f5a; /* texto secundário: 6.3:1 sobre --papel */
+  --cinza: #8c8b85; /* só para elementos gráficos / texto grande */
+  --grafite: #171717;
+  --grafite-2: #262626;
+}
+
+@theme inline {
+  --color-papel: var(--papel);
+  --color-branco: var(--branco);
+  --color-nevoa: var(--nevoa);
+  --color-linha: var(--linha);
+  --color-pedra: var(--pedra);
+  --color-cinza: var(--cinza);
+  --color-grafite: var(--grafite);
+  --color-grafite-2: var(--grafite-2);
+  --font-sans: var(--font-geist);
+  --ease-suave: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: auto;
+}
+
+body {
+  background: var(--papel);
+  color: var(--grafite);
+  font-family: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--grafite);
+  color: var(--papel);
+}
+
+:focus-visible {
+  outline: 2px solid var(--grafite);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+@layer components {
+/* Títulos: grotesca apertada, peso médio */
+.titulo-xl {
+  font-size: clamp(2.6rem, 6.4vw, 5.6rem);
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  font-weight: 500;
+}
+.titulo-lg {
+  font-size: clamp(2.1rem, 4.6vw, 4rem);
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  font-weight: 500;
+}
+.titulo-md {
+  font-size: clamp(1.5rem, 2.6vw, 2.2rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  font-weight: 500;
+}
+
+.contentor {
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 4vw, 48px);
+}
+
+/* Botões */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  transition:
+    transform 0.4s var(--ease-suave),
+    background-color 0.3s,
+    color 0.3s;
+  white-space: nowrap;
+}
+.btn-escuro {
+  background: var(--grafite);
+  color: var(--papel);
+  padding: 8px 8px 8px 24px;
+}
+.btn-escuro .seta {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  background: var(--papel);
+  color: var(--grafite);
+  transition: transform 0.4s var(--ease-suave);
+}
+.btn-escuro:hover .seta {
+  transform: translateX(3px) rotate(-45deg);
+}
+.btn-claro {
+  background: transparent;
+  color: var(--grafite);
+  padding: 14px 22px;
+  box-shadow: inset 0 0 0 1px var(--linha);
+}
+.btn-claro:hover {
+  box-shadow: inset 0 0 0 1px var(--grafite);
+}
+
+/* Linhas de texto mascaradas para reveals */
+.mascara {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+}
+
+/* Grão subtil sobre a hero */
+.grao::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* Entrada da hero em CSS puro (não depende da hidratação) */
+.entra-linha {
+  animation: entra-linha 1.1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.entra-suave {
+  animation: entra-suave 1s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
+}
+@keyframes entra-linha {
+  from { transform: translateY(110%); }
+}
+@keyframes entra-suave {
+  from { transform: translateY(14px); }
+}
+
+@keyframes descer {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(200%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
